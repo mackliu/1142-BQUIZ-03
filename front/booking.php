@@ -108,13 +108,18 @@ $(".chk").on('click',function(){
     //加到陣列
         if(seats.length<4){
             seats.push(seat)
+            $(this).parent().removeClass('null')
+            $(this).parent().addClass('booked')
         }else{
             alert("最多只能勾選四張票")
             $(this).prop('checked',false)
         }
+
     }else{
     //移出陣列
         seats.splice(seats.indexOf(seat),1)
+        $(this).parent().removeClass("booked")
+        $(this).parent().addClass("null")
     }
     $("#tickets").text(seats.length)
     //console.log(seats)
