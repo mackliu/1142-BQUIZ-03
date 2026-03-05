@@ -1,4 +1,23 @@
+<?php 
+$_SESSION['ani']=$_SESSION['ani']??1;
+
+if(isset($_POST['ani'])){
+    $_SESSION['ani']=$_POST['ani'];
+}
+
+?>
+
 <div>預告片清單</div>
+<form action="?do=poster" method="post">
+    <div>設定轉場動畫
+        <select name="ani" onchange="setAni(this.value)">
+            <option value="1" <?=($_SESSION['ani']==1)?'selected':'';?>>淡入淡出</option>
+            <option value="2" <?=($_SESSION['ani']==2)?'selected':'';?>>滑入滑出</option>
+            <option value="3" <?=($_SESSION['ani']==3)?'selected':'';?>>縮放</option>
+        </select>
+        <input type="submit" value="確定">
+    </div>
+</form>
 <div style="display:flex;justify-content:space-between;">
     <div class='ct' style='width:25%'>預告片海報</div>
     <div class='ct' style='width:25%'>預告片片名</div>
@@ -11,8 +30,8 @@
     $posters=$Poster->all(" ORDER BY `rank` ASC");
     
     foreach($posters as $idx => $poster):
-        $prev_id=($idx>0)?$posters[$idx-1]['id']:$poster['id'];
-        $next_id=(count($posters)-1>$idx)?$posters[$idx+1]['id']:$poster['id'];
+/*         $prev_id=($idx>0)?$posters[$idx-1]['id']:$poster['id'];
+        $next_id=(count($posters)-1>$idx)?$posters[$idx+1]['id']:$poster['id']; */
     ?>
     <div style="display:flex;justify-content:space-between;margin:3px 0;">
         <div class='ct' style='width:25%'>
@@ -22,15 +41,10 @@
             <input type="text" name="name[]" value="<?=$poster['name'];?>">
         </div>
         <div class='ct' style='width:25%'>
-            <input type="button" class="sw" value="往上" data-sw="<?=$prev_id;?>-<?=$poster['id'];?>">
-            <input type="button" class="sw" value="往下" data-sw="<?=$next_id;?>-<?=$poster['id'];?>">
+            <input type="number" name="rank[]" value="<?=$poster['rank'];?>">
         </div>
         <div class='ct' style='width:25%'>
-            <select name="ani[]" id="">
-                <option value="1" <?=($poster['ani']==1)?'selected':'';?>>淡入淡出</option>
-                <option value="2" <?=($poster['ani']==2)?'selected':'';?>>滑入滑出</option>
-                <option value="3" <?=($poster['ani']==3)?'selected':'';?>>縮放</option>
-            </select>
+
             <input type="checkbox" name="sh[]" value="<?=$poster['id'];?>" <?=($poster['sh']==1)?'checked':'';?>>顯示
             <input type="checkbox" name="del[]" value="<?=$poster['id'];?>">刪除
             <input type="hidden" name="id[]" value="<?=$poster['id'];?>">
@@ -66,12 +80,12 @@
     </div>
 </form>
 <script>
-$(".sw").on("click",function(){
+/* $(".sw").on("click",function(){
     let ids=$(this).data("sw").split("-");
     $.post("./api/sw.php",{ids,'table':'Poster'},(res)=>{
         
         location.reload();
     })
-})
+}) */
 
 </script>

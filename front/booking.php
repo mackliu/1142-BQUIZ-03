@@ -16,15 +16,7 @@ foreach($orders as $order){
 //dd($seats);
 ?>
 <style>
-#box{
-    width:540px;
-    height:370px;
-    margin:auto;
-    background-image:url('../icon/03D04.png');
-    background-size:cover;
-    padding-top:18px;
-    box-sizing:border-box;
-}
+
 .seats{
     width:325px;
     height:348px;
@@ -85,11 +77,11 @@ for($i=0;$i<20;$i++){
 
 
 
-<div style="width:540px;margin:auto;background:#ccc;padding:10px;">
-    <div style="width:70%;margin:auto">
-        <div style="margin:5px 0;">您選擇的電影是：<?=$movie['name'];?></div>
-        <div style="margin:5px 0;">您選擇的時刻是：<?=$_GET['date'];?> <?=$duration[$_GET['session']];?></div>
-        <div style="margin:5px 0;">您已經勾選<span id='tickets'></span>張票，最多可以購買四張票</div>
+<div>
+    <div>
+        <div>您選擇的電影是：<?=$movie['name'];?></div>
+        <div>您選擇的時刻是：<?=$_GET['date'];?> <?=$duration[$_GET['session']];?></div>
+        <div>您已經勾選<span id='tickets'></span>張票，最多可以購買四張票</div>
     </div>
     <div class="ct">
         <button class='prev-step'>上一步</button>

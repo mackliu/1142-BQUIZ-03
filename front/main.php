@@ -2,7 +2,7 @@
       .lists{
         width:210px;
         height:240px;
-        margin:auto;
+/*         margin:auto; */
 
       }
       .controls{
@@ -20,7 +20,7 @@
         display:flex;
         overflow:hidden;
       }
-      .btn{
+      .im{
         text-align: center;
         font-size:12px;
         width:70px;
@@ -29,7 +29,7 @@
         
 
       }
-      .btn img{
+      .im img{
         width:60px;
         height:70px;
 
@@ -67,7 +67,7 @@
           $posters=$Poster->all(['sh'=>1]);
           foreach($posters as $idx => $poster):
             ?>
-            <div class="poster" data-ani="<?=$poster['ani'];?>">
+            <div class="poster">
               <img src="upload/<?=$poster['img']?>" style="width:210px;height:220px;">
               <div><?=$poster['name'];?></div>
             </div>
@@ -76,12 +76,12 @@
           ?>
           </div>
           <div class="controls">
-            <div class='left'></div>
+            <div class='left' onclick='pp(1)'></div>
             <div class="btns">
               <?php 
               foreach($posters as $idx => $poster):
               ?>
-              <div class="btn">
+              <div class="im" id="ssaa<?=$idx;?>">
                   <img src="upload/<?=$poster['img']?>">
                   <div><?=$poster['name'];?></div>
               </div>
@@ -89,7 +89,7 @@
               endforeach;
               ?>
             </div>
-            <div class='right'></div>
+            <div class='right' onclick='pp(2)'></div>
           </div>
         </div>
       </div>
@@ -105,7 +105,7 @@ let slider=setInterval(()=>{
 
 function posterTransition(target){
   let current=$(".poster:visible");
-  let ani=$(current).data("ani");
+  let ani=<?=$_SESSION['ani'];?>;
   let idx=$(current).index();
   let next;
   //console.log(idx,ani,posters,target);
@@ -139,13 +139,13 @@ function posterTransition(target){
   }
 }
 
-$(".btn").on('click',function(){
+$(".im").on('click',function(){
   let idx=$(this).index();
   posterTransition(idx);
 })
 
 
-let btnPosition=0;
+/* let btnPosition=0;
 let countPosters=<?=(count($posters)-4);?>;
 
 $(".left,.right").on("click",function(){
@@ -162,7 +162,7 @@ $(".left,.right").on("click",function(){
 
     $(".btn").animate({right:btnPosition*w},500);
 
-})
+}) */
 
 $(".btns").hover(
   function(){
@@ -174,6 +174,33 @@ $(".btns").hover(
     },3000);
   }
 )
+
+
+
+    var nowpage = 0,
+        num = <?=count($posters)?>;
+
+    function pp(x) {
+        var s, t;
+        if (x == 1 && nowpage - 1 >= 0) {
+            nowpage--;
+        }
+        if (x == 2 && (nowpage + 1) <= num * 1 - 4) {
+            nowpage++;
+        }
+        $(".im").hide()
+        for (s = 0; s <= 3; s++) {
+            t = s * 1 + nowpage * 1;
+            $("#ssaa" + t).show()
+        }
+        // console.log(x, nowpage);
+    }
+    /* s   t   nowpage
+    0   0*1 + 0*1  0   #ssaa0
+    1   1*1 + 0*1  2   #ssaa1
+    2   2*1 + 0*1  2   #ssaa2 */
+
+    pp(1)
 
 </script>    
 <style>

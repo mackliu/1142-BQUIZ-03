@@ -9,6 +9,7 @@ foreach($_POST['id'] as $key => $id){
         $row=$Poster->find($id);
         $row['name']=$_POST['name'][$key];
         $row['ani']=$_POST['ani'][$key];
+        $row['rank']=$_POST['rank'][$key];
         $row['sh']=(isset($_POST['sh']) && in_array($id,$_POST['sh']))?1:0;
         $Poster->save($row);
     }

@@ -2,8 +2,6 @@
 if(isset($_POST['acc'])){
   if($_POST['acc']=='admin' && $_POST['pw']=='1234'){
     $_SESSION['login']=1;
-  }else{
-    echo "<script>alert('帳號或密碼錯誤')</script>";
   }
 }
 
@@ -62,8 +60,8 @@ if(isset($_SESSION['login'])){
 ?>
 
 <form action="?" method="post">
-    <h2 class="ct">管理登入</h2>
-    <table style="width:50%;margin:auto">
+    <h2>管理登入</h2>
+    <table>
         <tr>
             <td>帳號：</td>
             <td>
@@ -77,7 +75,7 @@ if(isset($_SESSION['login'])){
             </td>
         </tr>
     </table>
-    <div class="ct">
+    <div>
         <input type="submit" value="登入">
     </div>
 </form>

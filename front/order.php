@@ -1,13 +1,7 @@
 <div id="orderForm">
-<h3 class="ct">線上訂票</h3>
+<h3>線上訂票</h3>
 <style>
-#orderList{
-    margin:auto;
-    width:500px;
-    text-align: left;
-    padding:20px;
-    background:#eee;
-}    
+ 
 </style>
 <form>
 <table id="orderList">
@@ -44,7 +38,7 @@
     </tr>
 </table>
 
-<div class="ct">
+<div>
     <button type="button" class="send-order">確定</button>
     <button type='reset'>重置</button>
 </div>
